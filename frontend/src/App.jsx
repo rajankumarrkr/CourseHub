@@ -1,4 +1,4 @@
-import { HashRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
+import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 
 import { AuthProvider } from './context/AuthContext';
 import Navbar from './components/Navbar';
@@ -18,7 +18,7 @@ import LearningPage from './pages/LearningPage';
 
 function App() {
   return (
-    <Router>
+    <BrowserRouter>
       <AuthProvider>
         <div className="min-h-screen bg-gray-50">
           <Navbar />
@@ -79,7 +79,7 @@ function App() {
           </Routes>
         </div>
       </AuthProvider>
-    </Router>
+    </BrowserRouter>
   );
 }
 
