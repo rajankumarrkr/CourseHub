@@ -1,15 +1,18 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
-import { FiMail, FiLock, FiUser, FiAlertCircle, FiArrowRight, FiBookOpen, FiAward } from 'react-icons/fi';
+import { FiMail, FiLock, FiUser, FiAlertCircle, FiArrowRight, FiBookOpen, FiAward, FiEye, FiEyeOff } from 'react-icons/fi';
 
 const Register = () => {
   const [formData, setFormData] = useState({
     name: '',
     email: '',
     password: '',
+    confirmPassword: '',
     role: 'student',
   });
+  const [showPassword, setShowPassword] = useState(false);
+  const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
 
@@ -30,8 +33,15 @@ const Register = () => {
       return;
     }
 
+    if (formData.password !== formData.confirmPassword) {
+      setError('Passwords do not match');
+      return;
+    }
+
     setLoading(true);
-    const result = await register(formData);
+    // Remove confirmPassword before sending to API
+    const { confirmPassword, ...registerData } = formData;
+    const result = await register(registerData);
     setLoading(false);
 
     if (result.success) {
@@ -139,15 +149,47 @@ const Register = () => {
                   <FiLock className="absolute left-4 top-1/2 -translate-y-1/2 text-surface-400 group-focus-within:text-primary-600 transition-colors" />
                   <input
                     name="password"
-                    type="password"
+                    type={showPassword ? 'text' : 'password'}
                     required
                     value={formData.password}
                     onChange={handleChange}
-                    className="w-full bg-surface-50 border-2 border-surface-100 rounded-2xl py-3.5 pl-12 pr-4 focus:bg-white focus:border-primary-500 focus:outline-none transition-all font-medium"
+                    className="w-full bg-surface-50 border-2 border-surface-100 rounded-2xl py-3.5 pl-12 pr-12 focus:bg-white focus:border-primary-500 focus:outline-none transition-all font-medium"
                     placeholder="••••••••"
                   />
+                  <button
+                    type="button"
+                    onClick={() => setShowPassword(!showPassword)}
+                    className="absolute right-4 top-1/2 -translate-y-1/2 text-surface-400 hover:text-primary-600 transition-colors"
+                  >
+                    {showPassword ? <FiEyeOff size={20} /> : <FiEye size={20} />}
+                  </button>
                 </div>
                 <p className="mt-2 text-xs text-surface-400 pl-1 font-medium">Minimum 6 characters required</p>
+              </div>
+
+              <div>
+                <label className="block text-sm font-bold text-surface-700 mb-2 pl-1">
+                  Confirm Password
+                </label>
+                <div className="relative group">
+                  <FiLock className="absolute left-4 top-1/2 -translate-y-1/2 text-surface-400 group-focus-within:text-primary-600 transition-colors" />
+                  <input
+                    name="confirmPassword"
+                    type={showConfirmPassword ? 'text' : 'password'}
+                    required
+                    value={formData.confirmPassword}
+                    onChange={handleChange}
+                    className="w-full bg-surface-50 border-2 border-surface-100 rounded-2xl py-3.5 pl-12 pr-12 focus:bg-white focus:border-primary-500 focus:outline-none transition-all font-medium"
+                    placeholder="••••••••"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setShowConfirmPassword(!showConfirmPassword)}
+                    className="absolute right-4 top-1/2 -translate-y-1/2 text-surface-400 hover:text-primary-600 transition-colors"
+                  >
+                    {showConfirmPassword ? <FiEyeOff size={20} /> : <FiEye size={20} />}
+                  </button>
+                </div>
               </div>
 
               <div>
