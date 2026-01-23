@@ -42,17 +42,17 @@ const StudentDashboard = () => {
   const stats = calculateStats();
 
   return (
-    <div className="min-h-screen bg-surface-50 pt-28 pb-20">
+    <div className="min-h-screen bg-surface-50 pt-20 sm:pt-28 pb-10 sm:pb-20">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
-        <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-12 gap-6">
+        <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-8 sm:mb-12 gap-6">
           <div className="animate-slide-up">
             <h1 className="text-4xl font-bold text-surface-900 mb-2 font-heading tracking-tight">
               Learning Command
             </h1>
             <p className="text-surface-500 font-medium">Keep growing, <span className="text-primary-600 font-bold">{user?.name}</span>. You're doing great!</p>
           </div>
-          <div className="hidden lg:flex items-center space-x-2 bg-white px-6 py-3 rounded-2xl border border-surface-100 shadow-sm">
+          <div className="hidden sm:flex items-center space-x-2 bg-white px-6 py-3 rounded-2xl border border-surface-100 shadow-sm">
             <div className="w-10 h-10 rounded-xl bg-orange-100 flex items-center justify-center text-orange-600">
               <FiActivity />
             </div>
@@ -64,13 +64,13 @@ const StudentDashboard = () => {
         </div>
 
         {/* Stats Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-16 animate-fade-in">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-8 mb-10 sm:mb-16 animate-fade-in">
           {[
             { label: 'Enrolled', value: stats.totalCourses, icon: FiBook, color: 'text-primary-600', bg: 'bg-primary-50' },
             { label: 'Hours Spent', value: stats.totalHours, icon: FiClock, color: 'text-blue-500', bg: 'bg-blue-50' },
             { label: 'Completed', value: stats.completedCourses, icon: FiAward, color: 'text-green-500', bg: 'bg-green-50' }
           ].map((stat, idx) => (
-            <div key={idx} className="bg-white p-8 rounded-[2.5rem] border border-surface-100 shadow-sm card-hover overflow-hidden relative">
+            <div key={idx} className="bg-white p-6 sm:p-8 rounded-[2rem] sm:rounded-[2.5rem] border border-surface-100 shadow-sm card-hover overflow-hidden relative">
               <div className="absolute top-0 right-0 w-32 h-32 bg-surface-50 rounded-full translate-x-1/2 -translate-y-1/2 opacity-50" />
               <div className="relative z-10">
                 <div className="flex items-center justify-between mb-6">
@@ -86,16 +86,16 @@ const StudentDashboard = () => {
         </div>
 
         {/* My Courses Section */}
-        <div className="bg-white rounded-[3rem] border border-surface-100 shadow-sm overflow-hidden animate-slide-up">
-          <div className="px-10 py-8 border-b border-surface-50 flex items-center justify-between bg-surface-50/20">
-            <h2 className="text-2xl font-bold font-heading">My Course Library</h2>
-            <div className="flex bg-surface-100/50 p-1 rounded-xl">
-              <button className="px-4 py-2 bg-white rounded-lg shadow-sm text-sm font-bold text-primary-600">Active</button>
-              <button className="px-4 py-2 text-sm font-bold text-surface-400 hover:text-surface-600 transition-colors">Completed</button>
+        <div className="bg-white rounded-[2rem] sm:rounded-[3rem] border border-surface-100 shadow-sm overflow-hidden animate-slide-up">
+          <div className="px-6 sm:px-10 py-6 sm:py-8 border-b border-surface-50 flex flex-col sm:flex-row items-center justify-between gap-4 bg-surface-50/20">
+            <h2 className="text-xl sm:text-2xl font-bold font-heading">My Course Library</h2>
+            <div className="flex bg-surface-100/50 p-1 rounded-xl w-full sm:w-auto">
+              <button className="flex-1 sm:flex-none px-4 py-2 bg-white rounded-lg shadow-sm text-sm font-bold text-primary-600">Active</button>
+              <button className="flex-1 sm:flex-none px-4 py-2 text-sm font-bold text-surface-400 hover:text-surface-600 transition-colors">Completed</button>
             </div>
           </div>
 
-          <div className="p-8 sm:p-12">
+          <div className="p-4 sm:p-12">
             {loading ? (
               <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
                 {[1, 2, 3].map(i => (
@@ -118,31 +118,31 @@ const StudentDashboard = () => {
                 </Link>
               </div>
             ) : (
-              <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
                 {enrollments.map((enrollment) => (
-                  <div key={enrollment._id} className="group bg-surface-50/30 rounded-[2.5rem] border border-transparent hover:border-primary-100 hover:bg-white transition-all card-hover overflow-hidden">
-                    <div className="relative p-3">
-                      <div className="w-full h-44 bg-gradient-to-br from-primary-600 to-secondary-600 rounded-[2rem] flex items-center justify-center overflow-hidden relative">
+                  <div key={enrollment._id} className="group bg-surface-50/30 rounded-[2rem] sm:rounded-[2.5rem] border border-transparent hover:border-primary-100 hover:bg-white transition-all card-hover overflow-hidden">
+                    <div className="relative p-2 sm:p-3">
+                      <div className="w-full h-40 sm:h-44 bg-gradient-to-br from-primary-600 to-secondary-600 rounded-[1.5rem] sm:rounded-[2rem] flex items-center justify-center overflow-hidden relative">
                         {enrollment.course?.thumbnail ? (
                           <img src={enrollment.course.thumbnail} alt="" className="w-full h-full object-cover group-hover:scale-110 transition-transform" />
                         ) : (
-                          <FiPlay className="text-5xl text-white/50 group-hover:scale-110 transition-transform" />
+                          <FiPlay className="text-4xl sm:text-5xl text-white/50 group-hover:scale-110 transition-transform" />
                         )}
-                        <div className="absolute top-4 left-4">
-                          <span className="px-3 py-1 bg-white/20 backdrop-blur-md text-white text-[10px] font-bold uppercase rounded-lg border border-white/30 tracking-wider">
+                        <div className="absolute top-3 left-3 sm:top-4 sm:left-4">
+                          <span className="px-2 py-0.5 sm:px-3 sm:py-1 bg-white/20 backdrop-blur-md text-white text-[9px] sm:text-[10px] font-bold uppercase rounded-lg border border-white/30 tracking-wider">
                             {enrollment.course?.category}
                           </span>
                         </div>
                         {enrollment.progress === 100 && (
-                          <div className="absolute bottom-4 right-4 bg-green-500 p-2 rounded-xl text-white shadow-lg">
-                            <FiCheckCircle className="text-xl" />
+                          <div className="absolute bottom-3 right-3 sm:bottom-4 sm:right-4 bg-green-500 p-1.5 sm:p-2 rounded-lg sm:rounded-xl text-white shadow-lg">
+                            <FiCheckCircle className="text-lg sm:text-xl" />
                           </div>
                         )}
                       </div>
                     </div>
 
-                    <div className="p-8 pt-4">
-                      <h3 className="text-xl font-bold text-surface-900 mb-6 line-clamp-1 group-hover:text-primary-600 transition-colors">{enrollment.course?.title}</h3>
+                    <div className="p-6 sm:p-8 pt-2 sm:pt-4">
+                      <h3 className="text-lg sm:text-xl font-bold text-surface-900 mb-4 sm:mb-6 line-clamp-1 group-hover:text-primary-600 transition-colors">{enrollment.course?.title}</h3>
 
                       {/* Modern Progress Treatment */}
                       <div className="mb-8">

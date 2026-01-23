@@ -47,7 +47,7 @@ const ChatBot = () => {
     };
 
     return (
-        <div className="fixed bottom-6 right-6 z-50">
+        <div className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50">
             {/* Chat Toggle Button */}
             {!isOpen && (
                 <button
@@ -67,10 +67,11 @@ const ChatBot = () => {
                     nodeRef={nodeRef}
                     handle=".chat-header"
                     bounds="body"
+                    cancel="button, input"
                 >
                     <div
                         ref={nodeRef} // Attach nodeRef here
-                        className="w-80 sm:w-96 bg-white rounded-3xl shadow-2xl overflow-hidden border border-surface-100 flex flex-col h-[550px] animate-fade-in-up"
+                        className="w-[calc(100vw-3rem)] sm:w-96 bg-white rounded-3xl shadow-2xl overflow-hidden border border-surface-100 flex flex-col h-[500px] sm:h-[550px] animate-fade-in-up"
                         onClick={(e) => e.stopPropagation()}
                     >
                         {/* Header (Draggable Handle) */}

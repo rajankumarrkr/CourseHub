@@ -45,19 +45,19 @@ const Courses = () => {
   };
 
   return (
-    <div className="min-h-screen bg-surface-50 pt-28 pb-20">
+    <div className="min-h-screen bg-surface-50 pt-20 sm:pt-28 pb-10 sm:pb-20">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
-        <div className="mb-12 text-center lg:text-left">
-          <span className="text-primary-600 font-bold uppercase tracking-widest text-sm mb-4 block">Our Catalog</span>
-          <h1 className="text-4xl md:text-5xl font-bold mb-4">Explore Our <span className="text-gradient">Courses</span></h1>
-          <p className="text-surface-500 font-medium max-w-2xl">
+        <div className="mb-8 sm:mb-12 text-center lg:text-left">
+          <span className="text-primary-600 font-bold uppercase tracking-widest text-xs sm:text-sm mb-2 sm:mb-4 block">Our Catalog</span>
+          <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-4">Explore Our <span className="text-gradient">Courses</span></h1>
+          <p className="text-surface-500 font-medium max-w-2xl mx-auto lg:mx-0">
             Choose from thousands of expert-led courses and start your learning journey today.
           </p>
         </div>
 
         {/* Filters Top Bar */}
-        <div className="flex flex-col lg:flex-row gap-6 mb-12">
+        <div className="flex flex-col lg:flex-row gap-4 sm:gap-6 mb-8 sm:mb-12">
           {/* Search */}
           <div className="relative flex-grow">
             <FiSearch className="absolute left-4 top-1/2 -translate-y-1/2 text-surface-400 text-xl" />
@@ -146,7 +146,7 @@ const Courses = () => {
               </p>
             </div>
 
-            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
               {courses.map((course) => (
                 <Link
                   key={course._id}
@@ -154,8 +154,8 @@ const Courses = () => {
                   className="group bg-white rounded-[2.5rem] border border-surface-100 overflow-hidden card-hover shadow-sm"
                 >
                   {/* Thumbnail Wrapper */}
-                  <div className="relative p-3">
-                    <div className="w-full h-52 bg-gradient-to-br from-primary-500 to-secondary-500 rounded-[2rem] flex items-center justify-center overflow-hidden relative">
+                  <div className="relative p-2 sm:p-3">
+                    <div className="w-full h-44 sm:h-52 bg-gradient-to-br from-primary-500 to-secondary-500 rounded-[1.5rem] sm:rounded-[2rem] flex items-center justify-center overflow-hidden relative">
                       {course.thumbnail ? (
                         <img
                           src={course.thumbnail}
@@ -163,10 +163,10 @@ const Courses = () => {
                           className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
                         />
                       ) : (
-                        <FiBook className="text-7xl text-white/50 group-hover:scale-110 transition-transform duration-500" />
+                        <FiBook className="text-5xl sm:text-7xl text-white/50 group-hover:scale-110 transition-transform duration-500" />
                       )}
-                      <div className="absolute top-6 left-6 flex space-x-2">
-                        <span className="px-3 py-1 bg-white/20 backdrop-blur-md text-white text-[10px] font-bold uppercase rounded-lg border border-white/30">
+                      <div className="absolute top-4 left-4 sm:top-6 sm:left-6 flex space-x-2">
+                        <span className="px-2 py-0.5 sm:px-3 sm:py-1 bg-white/20 backdrop-blur-md text-white text-[9px] sm:text-[10px] font-bold uppercase rounded-lg border border-white/30">
                           {course.category}
                         </span>
                       </div>
@@ -174,7 +174,7 @@ const Courses = () => {
                   </div>
 
                   {/* Content */}
-                  <div className="p-8 pt-2">
+                  <div className="p-6 sm:p-8 pt-2">
                     <div className="flex items-center space-x-1 text-orange-400 mb-3">
                       <FiStar className={course.rating >= 1 ? 'fill-current' : ''} />
                       <FiStar className={course.rating >= 2 ? 'fill-current' : ''} />

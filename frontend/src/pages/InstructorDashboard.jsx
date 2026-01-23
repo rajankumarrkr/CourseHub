@@ -38,10 +38,10 @@ const InstructorDashboard = () => {
   };
 
   return (
-    <div className="min-h-screen bg-surface-50 pt-28 pb-20">
+    <div className="min-h-screen bg-surface-50 pt-20 sm:pt-28 pb-10 sm:pb-20">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
-        <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-12 gap-6">
+        <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-8 sm:mb-12 gap-6">
           <div className="animate-slide-up">
             <h1 className="text-4xl font-bold text-surface-900 mb-2 font-heading tracking-tight">
               Commander Dashboard
@@ -50,7 +50,7 @@ const InstructorDashboard = () => {
           </div>
           <Link
             to="/instructor/courses/create"
-            className="group inline-flex items-center space-x-2 bg-primary-600 text-white px-8 py-4 rounded-2xl font-bold hover:bg-primary-700 hover:shadow-xl hover:shadow-primary-100 transition-all animate-fade-in"
+            className="group w-full md:w-auto inline-flex items-center justify-center space-x-2 bg-primary-600 text-white px-8 py-4 rounded-2xl font-bold hover:bg-primary-700 hover:shadow-xl hover:shadow-primary-100 transition-all animate-fade-in"
           >
             <FiPlus className="text-xl" />
             <span>Create New Course</span>
@@ -58,7 +58,7 @@ const InstructorDashboard = () => {
         </div>
 
         {/* Stats Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-16 animate-fade-in">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 mb-10 sm:mb-16 animate-fade-in">
           {[
             { label: 'Total Courses', value: courses.length, icon: FiBook, color: 'text-blue-500', bg: 'bg-blue-50' },
             { label: 'Total Students', value: courses.reduce((sum, course) => sum + (course.totalEnrollments || 0), 0), icon: FiUsers, color: 'text-purple-500', bg: 'bg-purple-50' },
@@ -73,23 +73,23 @@ const InstructorDashboard = () => {
             },
             { label: 'Published', value: courses.filter(c => c.status === 'published').length, icon: FiEye, color: 'text-green-500', bg: 'bg-green-50' }
           ].map((stat, idx) => (
-            <div key={idx} className="bg-white p-8 rounded-[2.5rem] border border-surface-100 shadow-sm card-hover">
-              <div className="flex items-center justify-between mb-6">
+            <div key={idx} className="bg-white p-6 sm:p-8 rounded-[2rem] sm:rounded-[2.5rem] border border-surface-100 shadow-sm card-hover">
+              <div className="flex items-center justify-between mb-4 sm:mb-6">
                 <div className={`${stat.bg} ${stat.color} p-4 rounded-2xl`}>
-                  <stat.icon className="text-2xl" />
+                  <stat.icon className="text-xl sm:text-2xl" />
                 </div>
               </div>
               <p className="text-surface-500 font-bold text-xs uppercase tracking-widest mb-1">{stat.label}</p>
-              <p className="text-3xl font-bold text-surface-900">{stat.value}</p>
+              <p className="text-2xl sm:text-3xl font-bold text-surface-900">{stat.value}</p>
             </div>
           ))}
         </div>
 
         {/* Course List Section */}
-        <div className="bg-white rounded-[3rem] border border-surface-100 shadow-sm overflow-hidden animate-slide-up">
-          <div className="px-10 py-8 border-b border-surface-50 flex items-center justify-between">
-            <h2 className="text-2xl font-bold font-heading">My Course Portfolio</h2>
-            <div className="flex bg-surface-50 p-1 rounded-xl">
+        <div className="bg-white rounded-[2rem] sm:rounded-[3rem] border border-surface-100 shadow-sm overflow-hidden animate-slide-up">
+          <div className="px-6 sm:px-10 py-6 sm:py-8 border-b border-surface-50 flex items-center justify-between bg-surface-50/20">
+            <h2 className="text-xl sm:text-2xl font-bold font-heading">My Course Portfolio</h2>
+            <div className="flex bg-surface-100/50 p-1 rounded-xl">
               <button className="p-2 bg-white rounded-lg shadow-sm text-primary-600"><FiGrid /></button>
               <button className="p-2 text-surface-400 hover:text-surface-600"><FiList /></button>
             </div>
