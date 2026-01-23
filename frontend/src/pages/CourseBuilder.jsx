@@ -130,8 +130,8 @@ const CourseBuilder = () => {
               onClick={handlePublish}
               disabled={course.status === 'published'}
               className={`flex-grow lg:flex-grow-0 inline-flex items-center justify-center space-x-3 px-8 py-4 rounded-2xl font-bold transition-all ${course.status === 'published'
-                  ? 'bg-green-100 text-green-700 border border-green-200 cursor-default'
-                  : 'bg-primary-600 text-white hover:bg-primary-700 shadow-xl shadow-primary-100'
+                ? 'bg-green-100 text-green-700 border border-green-200 cursor-default'
+                : 'bg-primary-600 text-white hover:bg-primary-700 shadow-xl shadow-primary-100'
                 }`}
             >
               {course.status === 'published' ? <FiCheckCircle /> : <FiPlus />}
@@ -332,20 +332,39 @@ const LectureModal = ({ courseId, sectionId, onClose, onSuccess }) => {
   const [loading, setLoading] = useState(false);
   const [mode, setMode] = useState('upload'); // 'upload' or 'link'
 
+  const getVideoDuration = (file) => {
+    return new Promise((resolve) => {
+      const video = document.createElement('video');
+      video.preload = 'metadata';
+      video.onloadedmetadata = () => {
+        window.URL.revokeObjectURL(video.src);
+        resolve(video.duration);
+      };
+      video.onerror = () => {
+        resolve(0);
+      };
+      video.src = URL.createObjectURL(file);
+    });
+  };
+
   const handleVideoUpload = async (e) => {
     const file = e.target.files[0];
     if (!file) return;
 
     setUploading(true);
     try {
+      // Fetch duration client-side for accuracy
+      const clientDuration = await getVideoDuration(file);
+
       const response = await uploadVideo(file, (progress) => {
         setUploadProgress(progress);
       });
+
       setFormData({
         ...formData,
         videoUrl: response.data.url,
         publicId: response.data.publicId,
-        duration: Math.round(response.data.duration || 0)
+        duration: Math.round(clientDuration || response.data.duration || 0)
       });
     } catch (err) {
       alert('Failed to upload video. Check file size and format.');

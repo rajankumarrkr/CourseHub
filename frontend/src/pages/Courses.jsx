@@ -176,12 +176,12 @@ const Courses = () => {
                   {/* Content */}
                   <div className="p-8 pt-2">
                     <div className="flex items-center space-x-1 text-orange-400 mb-3">
-                      <FiStar className="fill-current" />
-                      <FiStar className="fill-current" />
-                      <FiStar className="fill-current" />
-                      <FiStar className="fill-current" />
-                      <FiStar className="fill-current" />
-                      <span className="text-surface-400 text-xs font-bold ml-1">(4.8)</span>
+                      <FiStar className={course.rating >= 1 ? 'fill-current' : ''} />
+                      <FiStar className={course.rating >= 2 ? 'fill-current' : ''} />
+                      <FiStar className={course.rating >= 3 ? 'fill-current' : ''} />
+                      <FiStar className={course.rating >= 4 ? 'fill-current' : ''} />
+                      <FiStar className={course.rating >= 5 ? 'fill-current' : ''} />
+                      <span className="text-surface-400 text-xs font-bold ml-1">({course.rating?.toFixed(1) || '0.0'})</span>
                     </div>
 
                     <h3 className="text-xl font-bold mb-3 line-clamp-1 group-hover:text-primary-600 transition-colors">{course.title}</h3>

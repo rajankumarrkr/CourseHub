@@ -254,8 +254,8 @@ const CreateCourse = () => {
                 {/* Price */}
                 <div>
                   <label className="flex items-center text-sm font-bold text-surface-700 mb-4 pl-1">
-                    <span className="mr-2 text-primary-600 text-lg">$</span>
-                    Course Price
+                    <span className="mr-2 text-primary-600 text-lg">₹</span>
+                    Course Price (INR)
                   </label>
                   <input
                     type="number"

@@ -2,21 +2,29 @@ import { useState, useEffect } from 'react';
 import { useParams, useNavigate, Link } from 'react-router-dom';
 import { getCourseById } from '../api/courseApi';
 import { enrollInCourse, checkEnrollment, createPaymentOrder, verifyPayment } from '../api/enrollmentApi';
+import { getCourseReviews, addReview } from '../api/reviewApi';
 import { useAuth } from '../context/AuthContext';
-import { FiBook, FiUser, FiClock, FiVideo, FiCheckCircle, FiArrowLeft, FiStar, FiFileText, FiShare2, FiHeart } from 'react-icons/fi';
+import { FiBook, FiUser, FiClock, FiVideo, FiCheckCircle, FiArrowLeft, FiStar, FiFileText, FiShare2, FiHeart, FiMessageSquare, FiSend, FiTrash2, FiEdit3, FiX } from 'react-icons/fi';
 
 const CourseDetail = () => {
   const { id } = useParams();
   const navigate = useNavigate();
-  const { isAuthenticated, isStudent } = useAuth();
+  const { isAuthenticated, isStudent, user: authUser } = useAuth();
 
   const [course, setCourse] = useState(null);
   const [loading, setLoading] = useState(true);
   const [enrolling, setEnrolling] = useState(false);
   const [isEnrolled, setIsEnrolled] = useState(false);
 
+  // Review state
+  const [reviews, setReviews] = useState([]);
+  const [showReviewForm, setShowReviewForm] = useState(false);
+  const [reviewData, setReviewData] = useState({ rating: 5, comment: '' });
+  const [isSubmittingReview, setIsSubmittingReview] = useState(false);
+
   useEffect(() => {
     fetchCourse();
+    fetchReviews();
     if (isAuthenticated && isStudent) {
       checkIfEnrolled();
     }
@@ -33,12 +41,40 @@ const CourseDetail = () => {
     }
   };
 
+  const fetchReviews = async () => {
+    try {
+      const response = await getCourseReviews(id);
+      setReviews(response.data);
+    } catch (error) {
+      console.error('Error fetching reviews:', error);
+    }
+  };
+
   const checkIfEnrolled = async () => {
     try {
       const response = await checkEnrollment(id);
       setIsEnrolled(response.data.isEnrolled);
     } catch (error) {
       console.error('Error checking enrollment:', error);
+    }
+  };
+
+  const handleReviewSubmit = async (e) => {
+    e.preventDefault();
+    if (!reviewData.comment.trim()) return;
+
+    setIsSubmittingReview(true);
+    try {
+      await addReview(id, reviewData);
+      setReviewData({ rating: 5, comment: '' });
+      setShowReviewForm(false);
+      fetchReviews();
+      fetchCourse(); // Refresh aggregate rating
+      alert('Review submitted successfully!');
+    } catch (error) {
+      alert(error.response?.data?.message || 'Failed to submit review');
+    } finally {
+      setIsSubmittingReview(false);
     }
   };
 
@@ -192,7 +228,7 @@ const CourseDetail = () => {
                   <div className="bg-orange-400/20 p-1.5 rounded-lg">
                     <FiStar className="text-orange-400 fill-current" />
                   </div>
-                  <span className="font-bold">4.8 (1,240 ratings)</span>
+                  <span className="font-bold">{course.rating || '0.0'} ({course.numReviews || 0} ratings)</span>
                 </div>
                 <div className="flex items-center space-x-2">
                   <div className="bg-white/10 p-1.5 rounded-lg text-surface-400">
@@ -222,7 +258,7 @@ const CourseDetail = () => {
                 <div className="p-8">
                   <div className="flex items-center justify-between mb-8">
                     <div>
-                      <p className="text-3xl font-bold text-surface-900">${course.price ? (course.price).toFixed(2) : '0.00'}</p>
+                      <p className="text-3xl font-bold text-surface-900">₹{course.price ? (course.price).toFixed(2) : '0.00'}</p>
                       <p className={`text-sm font-bold ${course.price > 0 ? 'text-primary-600' : 'text-green-600'}`}>
                         {course.price > 0 ? 'Premium Access' : '100% Free Access'}
                       </p>
@@ -344,20 +380,126 @@ const CourseDetail = () => {
               </div>
             </div>
 
+            {/* Reviews Section */}
+            <div className="bg-white rounded-[3rem] p-12 border border-surface-100 shadow-sm">
+              <div className="flex items-center justify-between mb-10">
+                <h2 className="text-3xl font-bold italic">Student <span className="text-gradient">Feedback</span></h2>
+                {isEnrolled && !reviews.some(r => r.student?._id === authUser?._id) && (
+                  <button
+                    onClick={() => setShowReviewForm(!showReviewForm)}
+                    className="flex items-center space-x-2 text-primary-600 font-bold hover:underline"
+                  >
+                    {showReviewForm ? <FiCheckCircle /> : <FiEdit3 />}
+                    <span>{showReviewForm ? 'Cancel' : 'Leave a Review'}</span>
+                  </button>
+                )}
+              </div>
+
+              {/* Add Review Form */}
+              {showReviewForm && (
+                <form onSubmit={handleReviewSubmit} className="mb-12 p-8 bg-surface-50 rounded-[2rem] border border-surface-100 animate-slide-up">
+                  <div className="mb-6">
+                    <label className="block text-sm font-bold text-surface-400 uppercase tracking-widest mb-4">Your Rating</label>
+                    <div className="flex space-x-2">
+                      {[1, 2, 3, 4, 5].map((star) => (
+                        <button
+                          key={star}
+                          type="button"
+                          onClick={() => setReviewData({ ...reviewData, rating: star })}
+                          className={`text-2xl transition-all ${reviewData.rating >= star ? 'text-orange-400' : 'text-surface-200'}`}
+                        >
+                          <FiStar className={reviewData.rating >= star ? 'fill-current' : ''} />
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                  <div className="mb-6">
+                    <label className="block text-sm font-bold text-surface-400 uppercase tracking-widest mb-4">Your Experience</label>
+                    <textarea
+                      value={reviewData.comment}
+                      onChange={(e) => setReviewData({ ...reviewData, comment: e.target.value })}
+                      placeholder="What did you think of the course?"
+                      className="w-full bg-white border-2 border-surface-100 rounded-2xl p-6 focus:border-primary-500 focus:outline-none transition-all font-medium min-h-[120px]"
+                      required
+                    />
+                  </div>
+                  <button
+                    type="submit"
+                    disabled={isSubmittingReview}
+                    className="btn-primary w-fit px-10 flex items-center space-x-2"
+                  >
+                    {isSubmittingReview ? <div className="animate-spin rounded-full h-5 w-5 border-2 border-white/30 border-t-white" /> : <FiSend />}
+                    <span>Submit Review</span>
+                  </button>
+                </form>
+              )}
+
+              {/* Reviews List */}
+              <div className="space-y-8">
+                {reviews.length === 0 ? (
+                  <div className="text-center py-12 bg-surface-50/50 rounded-3xl border-2 border-dashed border-surface-100">
+                    <FiMessageSquare className="text-4xl text-surface-200 mx-auto mb-4" />
+                    <p className="text-surface-400 font-bold">No reviews yet. Be the first to share your experience!</p>
+                  </div>
+                ) : (
+                  reviews.map((review) => (
+                    <div key={review._id} className="pb-8 border-b border-surface-50 last:border-0">
+                      <div className="flex items-start justify-between mb-4">
+                        <div className="flex items-center space-x-4">
+                          <img
+                            src={review.student?.profileImage || `https://i.pravatar.cc/150?u=${review.student?._id}`}
+                            className="w-12 h-12 rounded-xl object-cover"
+                            alt={review.student?.name}
+                          />
+                          <div>
+                            <h4 className="font-bold text-surface-900">{review.student?.name}</h4>
+                            <div className="flex text-orange-400 text-xs">
+                              {[...Array(5)].map((_, i) => (
+                                <FiStar key={i} className={i < review.rating ? 'fill-current' : 'text-surface-200'} />
+                              ))}
+                            </div>
+                          </div>
+                        </div>
+                        <span className="text-xs text-surface-400 font-bold">
+                          {new Date(review.createdAt).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}
+                        </span>
+                      </div>
+                      <p className="text-surface-600 font-medium leading-relaxed italic pl-16">
+                        "{review.comment}"
+                      </p>
+                    </div>
+                  ))
+                )}
+              </div>
+            </div>
+
             {/* Instructor */}
             <div className="bg-white rounded-[3rem] p-12 border border-surface-100 shadow-sm">
               <h2 className="text-3xl font-bold mb-8">About the <span className="text-gradient">Instructor</span></h2>
               <div className="flex flex-col md:flex-row items-center md:items-start space-y-6 md:space-y-0 md:space-x-10">
                 <img
-                  src={`https://i.pravatar.cc/150?u=${course.instructor?._id}`}
+                  src={course.instructor?.profileImage || `https://i.pravatar.cc/150?u=${course.instructor?._id}`}
                   className="w-32 h-32 rounded-3xl object-cover ring-4 ring-primary-50 shadow-xl"
                   alt="instructor"
                 />
                 <div>
                   <h3 className="text-2xl font-bold mb-1">{course.instructor?.name}</h3>
-                  <p className="text-primary-600 font-bold mb-6 italic">{course.instructor?.role || 'Senior Industry Expert'}</p>
+                  <p className="text-primary-600 font-bold mb-4 italic truncate uppercase tracking-widest text-[10px]">
+                    {course.instructor?.role || 'Senior Industry Expert'}
+                  </p>
+
+                  {course.instructor?.expertise?.length > 0 && (
+                    <div className="flex flex-wrap gap-2 mb-6">
+                      {course.instructor.expertise.map((skill, i) => (
+                        <span key={i} className="px-3 py-1 bg-surface-50 text-surface-600 rounded-lg text-xs font-bold border border-surface-100">
+                          {skill}
+                        </span>
+                      ))}
+                    </div>
+                  )}
+
                   <p className="text-surface-600 leading-relaxed font-medium">
-                    Passionate educator with over 10 years of experience in the industry. Helping thousands of students master their craft and build successful careers.
+                    {course.instructor?.bio || "Passionate educator dedicated to helping students master their craft and build successful careers through practical, hands-on learning."}
                   </p>
                 </div>
               </div>

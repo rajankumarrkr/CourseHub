@@ -16,6 +16,7 @@ import CreateCourse from './pages/CreateCourse';
 import CourseBuilder from './pages/CourseBuilder';
 import StudentDashboard from './pages/StudentDashboard';
 import LearningPage from './pages/LearningPage';
+import Profile from './pages/Profile';
 
 function App() {
   return (
@@ -75,6 +76,14 @@ function App() {
               }
             />
 
+            <Route
+              path="/profile"
+              element={
+                <ProtectedRoute>
+                  <Profile />
+                </ProtectedRoute>
+              }
+            />
             {/* Catch all */}
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>

@@ -62,7 +62,15 @@ const InstructorDashboard = () => {
           {[
             { label: 'Total Courses', value: courses.length, icon: FiBook, color: 'text-blue-500', bg: 'bg-blue-50' },
             { label: 'Total Students', value: courses.reduce((sum, course) => sum + (course.totalEnrollments || 0), 0), icon: FiUsers, color: 'text-purple-500', bg: 'bg-purple-50' },
-            { label: 'Avg. Rating', value: '4.8', icon: FiTrendingUp, color: 'text-orange-500', bg: 'bg-orange-50' },
+            {
+              label: 'Avg. Rating',
+              value: courses.length > 0
+                ? (courses.reduce((sum, c) => sum + (c.rating || 0), 0) / courses.length).toFixed(1)
+                : '0.0',
+              icon: FiTrendingUp,
+              color: 'text-orange-500',
+              bg: 'bg-orange-50'
+            },
             { label: 'Published', value: courses.filter(c => c.status === 'published').length, icon: FiEye, color: 'text-green-500', bg: 'bg-green-50' }
           ].map((stat, idx) => (
             <div key={idx} className="bg-white p-8 rounded-[2.5rem] border border-surface-100 shadow-sm card-hover">

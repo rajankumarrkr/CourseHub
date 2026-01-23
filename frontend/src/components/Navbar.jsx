@@ -65,11 +65,13 @@ const Navbar = () => {
                   {/* User Profile */}
                   <div className="flex items-center space-x-4 pl-4 border-l border-surface-200">
                     <div className="flex items-center space-x-3 bg-surface-50 p-1.5 pr-4 rounded-xl border border-surface-100">
-                      <img src={`https://i.pravatar.cc/150?u=${user?.email}`} className="w-8 h-8 rounded-lg shadow-sm" alt="profile" />
-                      <div className="flex flex-col">
-                        <span className="text-xs font-bold text-surface-900 truncate max-w-[100px]">{user?.name}</span>
-                        <span className="text-[10px] text-primary-600 font-bold uppercase">{user?.role}</span>
-                      </div>
+                      <Link to="/profile" className="flex items-center space-x-3">
+                        <img src={user?.profileImage || `https://i.pravatar.cc/150?u=${user?.email}`} className="w-8 h-8 rounded-lg shadow-sm" alt="profile" />
+                        <div className="flex flex-col">
+                          <span className="text-xs font-bold text-surface-900 truncate max-w-[100px]">{user?.name}</span>
+                          <span className="text-[10px] text-primary-600 font-bold uppercase">{user?.role}</span>
+                        </div>
+                      </Link>
                     </div>
                     <button
                       onClick={handleLogout}
@@ -123,13 +125,13 @@ const Navbar = () => {
                   </Link>
                 )}
                 <div className="pt-4 border-t border-surface-100 mt-4">
-                  <div className="flex items-center space-x-4 px-4 mb-6 p-3 bg-surface-50 rounded-2xl">
-                    <img src={`https://i.pravatar.cc/150?u=${user?.email}`} className="w-12 h-12 rounded-xl shadow-sm border-2 border-white" alt="profile" />
+                  <Link to="/profile" className="flex items-center space-x-4 px-4 mb-6 p-3 bg-surface-50 rounded-2xl" onClick={() => setIsOpen(false)}>
+                    <img src={user?.profileImage || `https://i.pravatar.cc/150?u=${user?.email}`} className="w-12 h-12 rounded-xl shadow-sm border-2 border-white" alt="profile" />
                     <div>
                       <p className="font-bold text-surface-900 leading-none mb-1">{user?.name}</p>
                       <p className="text-[10px] text-primary-600 font-black uppercase tracking-wider">{user?.role}</p>
                     </div>
-                  </div>
+                  </Link>
                   <button
                     onClick={handleLogout}
                     className="w-full py-4 bg-red-50 text-red-600 font-bold rounded-2xl flex items-center justify-center space-x-2 active:scale-[0.98] transition-transform"

@@ -62,6 +62,14 @@ const courseSchema = new mongoose.Schema(
     price: {
       type: Number,
       default: 0
+    },
+    rating: {
+      type: Number,
+      default: 0
+    },
+    numReviews: {
+      type: Number,
+      default: 0
     }
   },
   {
