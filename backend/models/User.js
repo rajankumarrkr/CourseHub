@@ -44,7 +44,15 @@ const userSchema = new mongoose.Schema(
     enrolledCourses: [{
       type: mongoose.Schema.Types.ObjectId,
       ref: 'Course'
-    }]
+    }],
+    resetPasswordOTP: {
+      type: String,
+      select: false
+    },
+    resetPasswordExpires: {
+      type: Date,
+      select: false
+    }
   },
   {
     timestamps: true

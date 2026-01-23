@@ -61,6 +61,45 @@ export const AuthProvider = ({ children }) => {
     localStorage.removeItem('user');
   };
 
+  // Forgot Password
+  const forgotPassword = async (email) => {
+    try {
+      const response = await axios.post('/auth/forgot-password', { email });
+      return { success: true, message: response.data.message };
+    } catch (error) {
+      return {
+        success: false,
+        message: error.response?.data?.message || 'Failed to send OTP',
+      };
+    }
+  };
+
+  // Verify OTP
+  const verifyOTP = async (email, otp) => {
+    try {
+      const response = await axios.post('/auth/verify-otp', { email, otp });
+      return { success: true, message: response.data.message };
+    } catch (error) {
+      return {
+        success: false,
+        message: error.response?.data?.message || 'Invalid or expired OTP',
+      };
+    }
+  };
+
+  // Reset Password
+  const resetPassword = async (email, otp, password) => {
+    try {
+      const response = await axios.post('/auth/reset-password', { email, otp, password });
+      return { success: true, message: response.data.message };
+    } catch (error) {
+      return {
+        success: false,
+        message: error.response?.data?.message || 'Failed to reset password',
+      };
+    }
+  };
+
   const value = {
     user,
     token,
@@ -68,6 +107,9 @@ export const AuthProvider = ({ children }) => {
     register,
     login,
     logout,
+    forgotPassword,
+    verifyOTP,
+    resetPassword,
     isAuthenticated: !!token,
     isInstructor: user?.role === 'instructor',
     isStudent: user?.role === 'student',

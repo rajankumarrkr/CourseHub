@@ -124,7 +124,7 @@ const Login = () => {
                   <label className="block text-sm font-bold text-surface-700">
                     Password
                   </label>
-                  <Link to="#" className="text-sm font-bold text-primary-600 hover:text-primary-700 cursor-not-allowed">
+                  <Link to="/forgot-password" icon="FiChevronRight" className="text-sm font-bold text-primary-600 hover:text-primary-700">
                     Forgot?
                   </Link>
                 </div>
