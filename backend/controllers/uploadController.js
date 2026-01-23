@@ -19,11 +19,13 @@ exports.uploadVideo = async (req, res) => {
       try {
         const { cloudinary } = require('../utils/cloudinary');
         const result = await cloudinary.api.resource(req.file.filename, { resource_type: 'video' });
-        duration = Math.round(result.duration || 0);
+        duration = result.duration || 0;
       } catch (error) {
         console.error('Error fetching video metadata from Cloudinary:', error);
       }
     }
+
+    duration = Math.round(duration);
 
     res.status(200).json({
       success: true,

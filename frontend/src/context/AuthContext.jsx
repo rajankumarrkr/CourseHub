@@ -12,7 +12,7 @@ export const AuthProvider = ({ children }) => {
   useEffect(() => {
     const storedToken = localStorage.getItem('token');
     const storedUser = localStorage.getItem('user');
-    
+
     if (storedToken && storedUser) {
       setToken(storedToken);
       setUser(JSON.parse(storedUser));
@@ -23,14 +23,7 @@ export const AuthProvider = ({ children }) => {
   // Register function
   const register = async (userData) => {
     try {
-      const response = await axios.post('/auth/register', userData);
-      const { user: newUser, token: newToken } = response.data.data;
-      
-      setUser(newUser);
-      setToken(newToken);
-      localStorage.setItem('token', newToken);
-      localStorage.setItem('user', JSON.stringify(newUser));
-      
+      await axios.post('/auth/register', userData);
       return { success: true };
     } catch (error) {
       return {
@@ -45,12 +38,12 @@ export const AuthProvider = ({ children }) => {
     try {
       const response = await axios.post('/auth/login', credentials);
       const { user: loggedUser, token: newToken } = response.data.data;
-      
+
       setUser(loggedUser);
       setToken(newToken);
       localStorage.setItem('token', newToken);
       localStorage.setItem('user', JSON.stringify(loggedUser));
-      
+
       return { success: true };
     } catch (error) {
       return {

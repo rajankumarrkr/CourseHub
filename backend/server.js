@@ -19,10 +19,10 @@ app.use(cors({ origin: process.env.FRONTEND_URL || 'http://localhost:5173' }));
 
 // Test route
 app.get('/', (req, res) => {
-  res.json({ 
+  res.json({
     message: '🚀 Coursify API is running!',
     version: '1.0.0',
-    environment: process.env.NODE_ENV 
+    environment: process.env.NODE_ENV
   });
 });
 
@@ -32,6 +32,7 @@ app.use('/api/upload', require('./routes/uploadRoutes'));
 app.use('/api/courses', require('./routes/courseRoutes'));
 app.use('/api/enrollments', require('./routes/enrollmentRoutes'));
 app.use('/api/progress', require('./routes/progressRoutes'));
+app.use('/api/ai', require('./routes/aiRoutes'));
 
 
 // 404 Handler

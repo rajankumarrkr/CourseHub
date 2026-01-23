@@ -111,14 +111,21 @@ const CourseDetail = () => {
   };
 
   const getTotalDuration = () => {
-    if (!course?.sections) return 0;
+    if (!course?.sections) return '0m';
     let total = 0;
     course.sections.forEach(section => {
       section.lectures?.forEach(lecture => {
         total += lecture.duration || 0;
       });
     });
-    return Math.floor(total / 60); // Convert to minutes
+
+    const hours = Math.floor(total / 3600);
+    const minutes = Math.floor((total % 3600) / 60);
+
+    if (hours > 0) {
+      return `${hours}h ${minutes}m`;
+    }
+    return `${minutes}m`;
   };
 
   if (loading) {
@@ -254,7 +261,7 @@ const CourseDetail = () => {
                     <h4 className="font-bold text-surface-900 mb-2">This course includes:</h4>
                     <div className="flex items-center space-x-3 text-surface-600 font-medium">
                       <FiVideo className="text-primary-600" />
-                      <span>{getTotalDuration()} hours on-demand video</span>
+                      <span>{getTotalDuration()} on-demand video</span>
                     </div>
                     <div className="flex items-center space-x-3 text-surface-600 font-medium">
                       <FiFileText className="text-primary-600" />
@@ -305,10 +312,32 @@ const CourseDetail = () => {
                         </div>
                         <div>
                           <h3 className="text-lg font-bold text-surface-900 group-hover:text-primary-600 transition-colors">{section.title}</h3>
-                          <p className="text-xs text-surface-400 font-bold">{section.lectures?.length || 0} Lectures</p>
+                          <div className="flex items-center space-x-3 text-xs text-surface-400 font-bold">
+                            <span>{section.lectures?.length || 0} Lectures</span>
+                            <span>•</span>
+                            <span className="flex items-center">
+                              <FiClock className="mr-1" />
+                              {Math.floor(section.lectures?.reduce((acc, lec) => acc + (lec.duration || 0), 0) / 60)} min
+                            </span>
+                          </div>
                         </div>
                       </div>
                       <FiChevronRight className="text-surface-400 group-hover:text-primary-600 transition-all" />
+                    </div>
+
+                    {/* Expandable lectures list (optional preview) */}
+                    <div className="px-8 pb-6 space-y-3 bg-surface-50/30">
+                      {section.lectures?.map((lecture, lIdx) => (
+                        <div key={lecture._id} className="flex items-center justify-between py-2 border-t border-surface-100 first:border-0">
+                          <div className="flex items-center space-x-3">
+                            <FiPlayCircle className="text-surface-300" />
+                            <span className="text-sm font-medium text-surface-600">{lIdx + 1}. {lecture.title}</span>
+                          </div>
+                          <span className="text-xs font-bold text-surface-400">
+                            {Math.floor((lecture.duration || 0) / 60)}:{((lecture.duration || 0) % 60).toString().padStart(2, '0')}
+                          </span>
+                        </div>
+                      ))}
                     </div>
                   </div>
                 ))}

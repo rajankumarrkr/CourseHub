@@ -44,11 +44,9 @@ exports.register = async (req, res) => {
       role
     });
 
-    const token = generateToken(user._id);
-
     res.status(201).json({
       success: true,
-      message: 'User registered successfully',
+      message: 'User registered successfully. Please login to continue.',
       data: {
         user: {
           _id: user._id,
@@ -56,8 +54,7 @@ exports.register = async (req, res) => {
           email: user.email,
           role: user.role,
           profileImage: user.profileImage
-        },
-        token
+        }
       }
     });
   } catch (error) {

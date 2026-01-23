@@ -35,11 +35,7 @@ const Register = () => {
     setLoading(false);
 
     if (result.success) {
-      if (formData.role === 'instructor') {
-        navigate('/instructor/dashboard');
-      } else {
-        navigate('/student/dashboard');
-      }
+      navigate('/login', { state: { message: 'Registration successful! Please login.' } });
     } else {
       setError(result.message);
     }
@@ -163,8 +159,8 @@ const Register = () => {
                     type="button"
                     onClick={() => setFormData({ ...formData, role: 'student' })}
                     className={`p-4 rounded-2xl border-2 transition-all flex flex-col items-center justify-center ${formData.role === 'student'
-                        ? 'border-primary-500 bg-primary-50/50 text-primary-700 shadow-sm shadow-primary-100'
-                        : 'border-surface-100 bg-surface-50 text-surface-500 hover:border-surface-200'
+                      ? 'border-primary-500 bg-primary-50/50 text-primary-700 shadow-sm shadow-primary-100'
+                      : 'border-surface-100 bg-surface-50 text-surface-500 hover:border-surface-200'
                       }`}
                   >
                     <FiUser className="text-2xl mb-2" />
@@ -174,8 +170,8 @@ const Register = () => {
                     type="button"
                     onClick={() => setFormData({ ...formData, role: 'instructor' })}
                     className={`p-4 rounded-2xl border-2 transition-all flex flex-col items-center justify-center ${formData.role === 'instructor'
-                        ? 'border-primary-500 bg-primary-50/50 text-primary-700 shadow-sm shadow-primary-100'
-                        : 'border-surface-100 bg-surface-50 text-surface-500 hover:border-surface-200'
+                      ? 'border-primary-500 bg-primary-50/50 text-primary-700 shadow-sm shadow-primary-100'
+                      : 'border-surface-100 bg-surface-50 text-surface-500 hover:border-surface-200'
                       }`}
                   >
                     <FiAward className="text-2xl mb-2" />

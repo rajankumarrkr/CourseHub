@@ -1,9 +1,11 @@
 import { useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
-import { FiMail, FiLock, FiAlertCircle, FiArrowRight, FiBookOpen } from 'react-icons/fi';
+import { FiMail, FiLock, FiAlertCircle, FiArrowRight, FiBookOpen, FiCheckCircle } from 'react-icons/fi';
 
 const Login = () => {
+  const location = useLocation();
+  const successMessage = location.state?.message;
   const [formData, setFormData] = useState({
     email: '',
     password: '',
@@ -78,6 +80,14 @@ const Login = () => {
             <h2 className="text-4xl font-bold text-surface-900 mb-3">Welcome Back</h2>
             <p className="text-surface-500 font-medium">Please enter your details to sign in.</p>
           </div>
+
+          {/* Success Message */}
+          {successMessage && !error && (
+            <div className="bg-green-50 border border-green-100 text-green-600 px-4 py-3 rounded-xl flex items-center space-x-3">
+              <FiCheckCircle className="flex-shrink-0" />
+              <span className="text-sm font-semibold">{successMessage}</span>
+            </div>
+          )}
 
           {/* Error Message */}
           {error && (
