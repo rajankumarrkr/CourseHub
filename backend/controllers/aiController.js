@@ -1,3 +1,5 @@
+const axios = require('axios');
+
 exports.getAIResponse = async (req, res) => {
     try {
         const { message, history } = req.body;
@@ -17,49 +19,34 @@ exports.getAIResponse = async (req, res) => {
             });
         }
 
-        const response = await fetch("https://openrouter.ai/api/v1/chat/completions", {
-            method: "POST",
+        const response = await axios.post("https://openrouter.ai/api/v1/chat/completions", {
+            "model": "meta-llama/llama-3.3-70b-instruct:free",
+            "messages": [
+                { "role": "system", "content": "You are a helpful AI assistant for Coursify, an e-learning platform. Help users with their questions about courses, learning paths, and general inquiries." },
+                ...history,
+                { "role": "user", "content": message }
+            ]
+        }, {
             headers: {
                 "Authorization": `Bearer ${apiKey}`,
                 "Content-Type": "application/json",
-                "HTTP-Referer": process.env.FRONTEND_URL || "http://localhost:5173", // Optional, for OpenRouter rankings
-                "X-Title": "Coursify Assistant" // Optional
-            },
-            body: JSON.stringify({
-                "model": "meta-llama/llama-3.3-70b-instruct:free",
-                "messages": [
-                    { "role": "system", "content": "You are a helpful AI assistant for Coursify, an e-learning platform. Help users with their questions about courses, learning paths, and general inquiries." },
-                    ...history,
-                    { "role": "user", "content": message }
-                ]
-            })
+                "HTTP-Referer": process.env.FRONTEND_URL || "http://localhost:5173",
+                "X-Title": "Coursify Assistant"
+            }
         });
 
-        const data = await response.json();
-
-        if (!response.ok) {
-            console.error('OpenRouter error:', data);
-            // We return 500 here even if response.status is 401 to avoid 
-            // the frontend axios interceptor from redirecting to login.
-            return res.status(500).json({
-                success: false,
-                message: data.error?.message || 'Error from AI service',
-                error: data
-            });
-        }
-
-        const aiMessage = data.choices[0].message.content;
+        const aiMessage = response.data.choices[0].message.content;
 
         res.status(200).json({
             success: true,
             data: aiMessage
         });
     } catch (error) {
-        console.error('AI error:', error);
+        console.error('AI error details:', error.response?.data || error.message);
         res.status(500).json({
             success: false,
-            message: 'Server error during AI assistance',
-            error: error.message
+            message: error.response?.data?.error?.message || 'Server error during AI assistance',
+            error: error.response?.data || error.message
         });
     }
 };

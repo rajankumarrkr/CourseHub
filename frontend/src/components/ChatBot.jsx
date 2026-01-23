@@ -103,7 +103,7 @@ const ChatBot = () => {
                         </div>
 
                         {/* Messages area */}
-                        <div className="flex-1 overflow-y-auto p-4 space-y-4 bg-surface-50/50">
+                        <div className="flex-1 overflow-y-auto p-4 space-y-4 bg-surface-50/50 overscroll-contain">
                             {messages.map((msg, index) => (
                                 <div
                                     key={index}
