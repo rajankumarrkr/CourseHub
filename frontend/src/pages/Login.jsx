@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
+import { toast } from 'react-hot-toast';
 import { FiMail, FiLock, FiAlertCircle, FiArrowRight, FiBookOpen, FiCheckCircle, FiEye, FiEyeOff } from 'react-icons/fi';
 
 const Login = () => {
@@ -32,6 +33,7 @@ const Login = () => {
     setLoading(false);
 
     if (result.success) {
+      toast.success('Welcome back!');
       const user = JSON.parse(localStorage.getItem('user'));
       if (user.role === 'instructor') {
         navigate('/instructor/dashboard');
@@ -39,6 +41,7 @@ const Login = () => {
         navigate('/student/dashboard');
       }
     } else {
+      toast.error(result.message);
       setError(result.message);
     }
   };

@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { useParams, useNavigate, Link } from 'react-router-dom';
 import { getCourseById, addSection, addLecture, publishCourse, deleteSection, deleteLecture } from '../api/courseApi';
 import { uploadVideo } from '../api/uploadApi';
+import { toast } from 'react-hot-toast';
 import { FiPlus, FiEdit, FiTrash2, FiVideo, FiCheckCircle, FiArrowLeft, FiBook, FiChevronDown, FiChevronUp, FiMoreVertical, FiPlayCircle, FiClock, FiLayout, FiUploadCloud, FiX, FiLink } from 'react-icons/fi';
 
 const CourseBuilder = () => {
@@ -50,12 +51,12 @@ const CourseBuilder = () => {
 
   const handlePublish = async () => {
     if (!course.sections || course.sections.length === 0) {
-      alert('Your course needs at least one section before publishing.');
+      toast.error('Your course needs at least one section before publishing.');
       return;
     }
     const hasLectures = course.sections.some(s => s.lectures?.length > 0);
     if (!hasLectures) {
-      alert('Add at least one lecture unit before going live.');
+      toast.error('Add at least one lecture unit before going live.');
       return;
     }
 
@@ -63,8 +64,9 @@ const CourseBuilder = () => {
       try {
         await publishCourse(courseId);
         fetchCourse();
+        toast.success('Course published successfully!');
       } catch (err) {
-        alert('Publication failed. Internal server error.');
+        toast.error('Publication failed. Internal server error.');
       }
     }
   };
@@ -74,8 +76,9 @@ const CourseBuilder = () => {
       try {
         await deleteSection(courseId, sectionId);
         fetchCourse();
+        toast.success('Section removed.');
       } catch (err) {
-        alert('Failed to remove section.');
+        toast.error('Failed to remove section.');
       }
     }
   };
@@ -85,8 +88,9 @@ const CourseBuilder = () => {
       try {
         await deleteLecture(courseId, sectionId, lectureId);
         fetchCourse();
+        toast.success('Lecture unit removed.');
       } catch (err) {
-        alert('Failed to remove lecture.');
+        toast.error('Failed to remove lecture.');
       }
     }
   };
@@ -366,8 +370,9 @@ const LectureModal = ({ courseId, sectionId, onClose, onSuccess }) => {
         publicId: response.data.publicId,
         duration: Math.round(clientDuration || response.data.duration || 0)
       });
+      toast.success('Video uploaded successfully!');
     } catch (err) {
-      alert('Failed to upload video. Check file size and format.');
+      toast.error('Failed to upload video. Check file size and format.');
     } finally {
       setUploading(false);
       setUploadProgress(0);
@@ -387,10 +392,11 @@ const LectureModal = ({ courseId, sectionId, onClose, onSuccess }) => {
         publicId: formData.publicId || `v-${Date.now()}`,
         order: 1
       });
+      toast.success('Unit added successfully!');
       onSuccess();
     } catch (err) {
       setLoading(false);
-      alert('Failed to add unit. Please check your network.');
+      toast.error('Failed to add unit. Please check your network.');
     }
   };
 

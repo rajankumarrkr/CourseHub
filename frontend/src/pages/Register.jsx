@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
+import { toast } from 'react-hot-toast';
 import { FiMail, FiLock, FiUser, FiAlertCircle, FiArrowRight, FiBookOpen, FiAward, FiEye, FiEyeOff } from 'react-icons/fi';
 
 const Register = () => {
@@ -45,8 +46,10 @@ const Register = () => {
     setLoading(false);
 
     if (result.success) {
+      toast.success('Registration successful! Please login.');
       navigate('/login', { state: { message: 'Registration successful! Please login.' } });
     } else {
+      toast.error(result.message);
       setError(result.message);
     }
   };

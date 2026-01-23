@@ -4,6 +4,7 @@ import { getCourseById } from '../api/courseApi';
 import { enrollInCourse, checkEnrollment, createPaymentOrder, verifyPayment } from '../api/enrollmentApi';
 import { getCourseReviews, addReview } from '../api/reviewApi';
 import { useAuth } from '../context/AuthContext';
+import { toast } from 'react-hot-toast';
 import { FiBook, FiUser, FiClock, FiVideo, FiCheckCircle, FiArrowLeft, FiStar, FiFileText, FiShare2, FiHeart, FiMessageSquare, FiSend, FiTrash2, FiEdit3, FiX } from 'react-icons/fi';
 
 const CourseDetail = () => {
@@ -70,9 +71,9 @@ const CourseDetail = () => {
       setShowReviewForm(false);
       fetchReviews();
       fetchCourse(); // Refresh aggregate rating
-      alert('Review submitted successfully!');
+      toast.success('Review submitted successfully!');
     } catch (error) {
-      alert(error.response?.data?.message || 'Failed to submit review');
+      toast.error(error.response?.data?.message || 'Failed to submit review');
     } finally {
       setIsSubmittingReview(false);
     }
@@ -85,7 +86,7 @@ const CourseDetail = () => {
     }
 
     if (!isStudent) {
-      alert('Only students can enroll in courses');
+      toast.error('Only students can enroll in courses');
       return;
     }
 
@@ -115,11 +116,12 @@ const CourseDetail = () => {
                 courseId: id
               });
               if (verifyRes.success) {
+                toast.success('Enrollment successful! Welcome to the course.');
                 setIsEnrolled(true);
                 navigate('/student/dashboard');
               }
             } catch (error) {
-              alert(error.response?.data?.message || 'Payment verification failed');
+              toast.error(error.response?.data?.message || 'Payment verification failed');
             }
           },
           prefill: {
@@ -135,7 +137,7 @@ const CourseDetail = () => {
         rzp.open();
       }
     } catch (error) {
-      alert(error.response?.data?.message || 'Failed to enroll');
+      toast.error(error.response?.data?.message || 'Failed to enroll');
     } finally {
       setEnrolling(false);
     }
@@ -426,10 +428,14 @@ const CourseDetail = () => {
                   <button
                     type="submit"
                     disabled={isSubmittingReview}
-                    className="btn-primary w-fit px-10 flex items-center space-x-2"
+                    className="w-full sm:w-fit px-12 py-4 bg-gradient-to-r from-primary-600 to-secondary-600 text-white rounded-2xl font-bold flex items-center justify-center space-x-3 hover:shadow-xl hover:shadow-primary-100 transition-all active:scale-[0.98] group disabled:opacity-50"
                   >
-                    {isSubmittingReview ? <div className="animate-spin rounded-full h-5 w-5 border-2 border-white/30 border-t-white" /> : <FiSend />}
-                    <span>Submit Review</span>
+                    {isSubmittingReview ? (
+                      <div className="animate-spin rounded-full h-5 w-5 border-2 border-white/30 border-t-white" />
+                    ) : (
+                      <FiSend className="group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
+                    )}
+                    <span>Post Your Review</span>
                   </button>
                 </form>
               )}

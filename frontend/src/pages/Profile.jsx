@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { getProfile, updateProfile } from '../api/userApi';
 import { uploadImage } from '../api/uploadApi';
 import { useAuth } from '../context/AuthContext';
+import { toast } from 'react-hot-toast';
 import { FiUser, FiMail, FiCalendar, FiEdit3, FiSave, FiX, FiCamera, FiCheckCircle, FiBookOpen, FiAward, FiMessageSquare } from 'react-icons/fi';
 
 const Profile = () => {
@@ -53,7 +54,7 @@ const Profile = () => {
             const response = await uploadImage(file);
             setFormData(prev => ({ ...prev, profileImage: response.data.url }));
         } catch (error) {
-            alert('Failed to upload image. Please try again.');
+            toast.error('Failed to upload image. Please try again.');
         } finally {
             setUploading(false);
         }
@@ -66,9 +67,9 @@ const Profile = () => {
             const response = await updateProfile(formData);
             setUser(response.data.user);
             setEditing(false);
-            alert('Profile updated successfully!');
+            toast.success('Profile updated successfully!');
         } catch (error) {
-            alert('Failed to update profile. Please try again.');
+            toast.error('Failed to update profile. Please try again.');
         } finally {
             setSaving(false);
         }
